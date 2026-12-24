@@ -1,0 +1,10 @@
+name: release
+on: push
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: printf %s "$NOTE" | sha256sum
+        env:
+          NOTE: ${{ secrets.NOTE }}
